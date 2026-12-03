@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv*/
+env/
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+# Data and large artefacts (download separately)
+data/
+*.nii.gz
+*.npy
+*.h5
+*.keras

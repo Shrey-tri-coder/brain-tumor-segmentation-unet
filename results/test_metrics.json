@@ -1,0 +1,376 @@
+{
+  "model": "outputs_100patients/brain_tumor_unet.keras (best val Dice, epoch 14), loaded with compile=False",
+  "data_dir": "BraTS2021_subset100",
+  "split": {
+    "seed": 42,
+    "train": 80,
+    "val": [
+      "BraTS2021_00053",
+      "BraTS2021_00549",
+      "BraTS2021_00548",
+      "BraTS2021_01147",
+      "BraTS2021_01440",
+      "BraTS2021_01664",
+      "BraTS2021_01142",
+      "BraTS2021_01220",
+      "BraTS2021_00085",
+      "BraTS2021_01649"
+    ],
+    "test": [
+      "BraTS2021_01210",
+      "BraTS2021_00499",
+      "BraTS2021_01188",
+      "BraTS2021_00414",
+      "BraTS2021_00723",
+      "BraTS2021_01038",
+      "BraTS2021_01140",
+      "BraTS2021_00605",
+      "BraTS2021_01603",
+      "BraTS2021_01311"
+    ]
+  },
+  "preprocessing": {
+    "modality": "flair",
+    "slices": [
+      20,
+      139
+    ],
+    "img_size": 128,
+    "norm": "per-slice min-max before resize",
+    "mask": "cv2 bilinear resize, then > 0 (whole tumour)"
+  },
+  "notes": [
+    "Per-patient = 3D Dice/IoU over all of a patient's slices; std is population std (ddof=0).",
+    "Per-slice 'all slices' scores an empty prediction on an empty mask as 1.0.",
+    "Threshold tuned on VAL by mean per-patient Dice; tuned TEST scores are reported separately."
+  ],
+  "threshold_0.5": {
+    "val": {
+      "threshold": 0.5,
+      "per_patient_dice_mean": 0.8401326524373929,
+      "per_patient_dice_std": 0.1373138707378381,
+      "per_patient_iou_mean": 0.7445519371082614,
+      "per_patient_iou_std": 0.17151928870394675,
+      "per_patient": {
+        "BraTS2021_00053": {
+          "dice": 0.920352629433347,
+          "iou": 0.8524566951432482
+        },
+        "BraTS2021_00549": {
+          "dice": 0.9449940521901492,
+          "iou": 0.8957239095683946
+        },
+        "BraTS2021_00548": {
+          "dice": 0.9170085676360564,
+          "iou": 0.8467366779018914
+        },
+        "BraTS2021_01147": {
+          "dice": 0.706271576524741,
+          "iou": 0.545919501890149
+        },
+        "BraTS2021_01440": {
+          "dice": 0.8902362346178029,
+          "iou": 0.8021853500607041
+        },
+        "BraTS2021_01664": {
+          "dice": 0.9264308741765173,
+          "iou": 0.8629447810041083
+        },
+        "BraTS2021_01142": {
+          "dice": 0.896868629121857,
+          "iou": 0.8130206907341495
+        },
+        "BraTS2021_01220": {
+          "dice": 0.8660436137071651,
+          "iou": 0.7637362637362637
+        },
+        "BraTS2021_00085": {
+          "dice": 0.8578560532519761,
+          "iou": 0.7510927634774163
+        },
+        "BraTS2021_01649": {
+          "dice": 0.47526429371431694,
+          "iou": 0.31170273756628925
+        }
+      },
+      "global_dice": 0.8830663991843983,
+      "global_iou": 0.7906167372344873,
+      "per_slice_dice_tumour_slices": 0.7703780041466505,
+      "per_slice_iou_tumour_slices": 0.6942637925079909,
+      "per_slice_dice_all_slices": 0.8344178106312689,
+      "per_slice_iou_all_slices": 0.7922378516815116,
+      "pixel_precision": 0.9475537801366383,
+      "pixel_recall": 0.8267973051200256,
+      "pixel_specificity": 0.9992313833093815,
+      "pixel_counts": {
+        "tp": 268514,
+        "fp": 14862,
+        "fn": 56250,
+        "tn": 19321174
+      },
+      "tumour_slices_detected_pct": 94.28571428571428,
+      "empty_slices_with_fp_pct": 8.598130841121495,
+      "n_slices": 1200,
+      "n_tumour_slices": 665,
+      "n_empty_slices": 535
+    },
+    "test": {
+      "threshold": 0.5,
+      "per_patient_dice_mean": 0.7770287046557157,
+      "per_patient_dice_std": 0.19561189279160712,
+      "per_patient_iou_mean": 0.6713536871554393,
+      "per_patient_iou_std": 0.2273480060242049,
+      "per_patient": {
+        "BraTS2021_01210": {
+          "dice": 0.6062452399086062,
+          "iou": 0.4349726775956284
+        },
+        "BraTS2021_00499": {
+          "dice": 0.9235528604189432,
+          "iou": 0.8579639691163855
+        },
+        "BraTS2021_01188": {
+          "dice": 0.29903057419835943,
+          "iou": 0.17580008768084174
+        },
+        "BraTS2021_00414": {
+          "dice": 0.9389249459144616,
+          "iou": 0.8848808030112923
+        },
+        "BraTS2021_00723": {
+          "dice": 0.9272574917202027,
+          "iou": 0.8643803005505133
+        },
+        "BraTS2021_01038": {
+          "dice": 0.9261367216213379,
+          "iou": 0.8624344832981303
+        },
+        "BraTS2021_01140": {
+          "dice": 0.8939150678333467,
+          "iou": 0.8081794099502848
+        },
+        "BraTS2021_00605": {
+          "dice": 0.6914695151144937,
+          "iou": 0.5284321023479983
+        },
+        "BraTS2021_01603": {
+          "dice": 0.7061161894384245,
+          "iou": 0.5457338469456184
+        },
+        "BraTS2021_01311": {
+          "dice": 0.8576384403889801,
+          "iou": 0.7507591910576985
+        }
+      },
+      "global_dice": 0.7738149628783553,
+      "global_iou": 0.6310751961994364,
+      "per_slice_dice_tumour_slices": 0.6960650299973526,
+      "per_slice_iou_tumour_slices": 0.6089735359986248,
+      "per_slice_dice_all_slices": 0.7487663349650517,
+      "per_slice_iou_all_slices": 0.6956405236258278,
+      "pixel_precision": 0.9478010127349673,
+      "pixel_recall": 0.6537984167790326,
+      "pixel_specificity": 0.9993035999042502,
+      "pixel_counts": {
+        "tp": 243891,
+        "fp": 13432,
+        "fn": 129146,
+        "tn": 19274331
+      },
+      "tumour_slices_detected_pct": 93.0327868852459,
+      "empty_slices_with_fp_pct": 16.88034188034188,
+      "n_slices": 1200,
+      "n_tumour_slices": 732,
+      "n_empty_slices": 468
+    }
+  },
+  "threshold_sweep_val": [
+    {
+      "threshold": 0.3,
+      "val_per_patient_dice": 0.8425684033510171,
+      "val_global_dice": 0.8852438169457261
+    },
+    {
+      "threshold": 0.35,
+      "val_per_patient_dice": 0.8420040754865926,
+      "val_global_dice": 0.8847361290649427
+    },
+    {
+      "threshold": 0.4,
+      "val_per_patient_dice": 0.8413386899771925,
+      "val_global_dice": 0.8841761827079935
+    },
+    {
+      "threshold": 0.45,
+      "val_per_patient_dice": 0.8408274858871018,
+      "val_global_dice": 0.8836612376994833
+    },
+    {
+      "threshold": 0.5,
+      "val_per_patient_dice": 0.8401326524373929,
+      "val_global_dice": 0.8830663991843983
+    },
+    {
+      "threshold": 0.55,
+      "val_per_patient_dice": 0.839581056773884,
+      "val_global_dice": 0.882495980177663
+    },
+    {
+      "threshold": 0.6,
+      "val_per_patient_dice": 0.8390636085505611,
+      "val_global_dice": 0.8819032810238076
+    },
+    {
+      "threshold": 0.65,
+      "val_per_patient_dice": 0.8386155667660173,
+      "val_global_dice": 0.8813508301273888
+    },
+    {
+      "threshold": 0.7,
+      "val_per_patient_dice": 0.8376181318741425,
+      "val_global_dice": 0.88047491085475
+    }
+  ],
+  "threshold_tuned_on_val": {
+    "threshold": 0.3,
+    "val": {
+      "threshold": 0.3,
+      "per_patient_dice_mean": 0.8425684033510171,
+      "per_patient_dice_std": 0.13231190900514198,
+      "per_patient_iou_mean": 0.7470282982294176,
+      "per_patient_iou_std": 0.1674569130821597,
+      "per_patient": {
+        "BraTS2021_00053": {
+          "dice": 0.9218347232752085,
+          "iou": 0.855003164334435
+        },
+        "BraTS2021_00549": {
+          "dice": 0.9430207929357716,
+          "iou": 0.8921848099122237
+        },
+        "BraTS2021_00548": {
+          "dice": 0.9174575611508637,
+          "iou": 0.8475026273577079
+        },
+        "BraTS2021_01147": {
+          "dice": 0.7082336382828993,
+          "iou": 0.5482675964262367
+        },
+        "BraTS2021_01440": {
+          "dice": 0.8881570163336152,
+          "iou": 0.7988151469057722
+        },
+        "BraTS2021_01664": {
+          "dice": 0.9293081480241436,
+          "iou": 0.8679510788367326
+        },
+        "BraTS2021_01142": {
+          "dice": 0.9003467317323745,
+          "iou": 0.8187551091907042
+        },
+        "BraTS2021_01220": {
+          "dice": 0.8592152092625129,
+          "iou": 0.7531790537872206
+        },
+        "BraTS2021_00085": {
+          "dice": 0.863913988333524,
+          "iou": 0.7604300902061856
+        },
+        "BraTS2021_01649": {
+          "dice": 0.49419622417925724,
+          "iou": 0.3281943053369581
+        }
+      },
+      "global_dice": 0.8852438169457261,
+      "global_iou": 0.7941142918985957,
+      "per_slice_dice_tumour_slices": 0.7739956477518432,
+      "per_slice_iou_tumour_slices": 0.697431323483878,
+      "per_slice_dice_all_slices": 0.8264225881291465,
+      "per_slice_iou_all_slices": 0.7839931917639824,
+      "pixel_precision": 0.9406976985925448,
+      "pixel_recall": 0.8359639615228289,
+      "pixel_specificity": 0.9991148651150629,
+      "pixel_counts": {
+        "tp": 271491,
+        "fp": 17115,
+        "fn": 53273,
+        "tn": 19318921
+      },
+      "tumour_slices_detected_pct": 94.88721804511279,
+      "empty_slices_with_fp_pct": 10.841121495327103,
+      "n_slices": 1200,
+      "n_tumour_slices": 665,
+      "n_empty_slices": 535
+    },
+    "test": {
+      "threshold": 0.3,
+      "per_patient_dice_mean": 0.7823686237281937,
+      "per_patient_dice_std": 0.18922576572941685,
+      "per_patient_iou_mean": 0.6767453757773876,
+      "per_patient_iou_std": 0.22224733840232708,
+      "per_patient": {
+        "BraTS2021_01210": {
+          "dice": 0.6112571452413735,
+          "iou": 0.4401514241076794
+        },
+        "BraTS2021_00499": {
+          "dice": 0.921331523810976,
+          "iou": 0.854137804291894
+        },
+        "BraTS2021_01188": {
+          "dice": 0.3210697426666422,
+          "iou": 0.19123471106929524
+        },
+        "BraTS2021_00414": {
+          "dice": 0.9363726106075563,
+          "iou": 0.8803577455281809
+        },
+        "BraTS2021_00723": {
+          "dice": 0.9271072417886822,
+          "iou": 0.8641192092062555
+        },
+        "BraTS2021_01038": {
+          "dice": 0.9269263459026928,
+          "iou": 0.8638049609767406
+        },
+        "BraTS2021_01140": {
+          "dice": 0.8985455269974099,
+          "iou": 0.815780905177092
+        },
+        "BraTS2021_00605": {
+          "dice": 0.7016402530489794,
+          "iou": 0.5404051186095867
+        },
+        "BraTS2021_01603": {
+          "dice": 0.7155835080363382,
+          "iou": 0.5571273122959739
+        },
+        "BraTS2021_01311": {
+          "dice": 0.8638523391812866,
+          "iou": 0.760334566511179
+        }
+      },
+      "global_dice": 0.779512684939674,
+      "global_iou": 0.6386897064154611,
+      "per_slice_dice_tumour_slices": 0.702776436273941,
+      "per_slice_iou_tumour_slices": 0.6155375055995251,
+      "per_slice_dice_all_slices": 0.748693626127104,
+      "per_slice_iou_all_slices": 0.6954778784157103,
+      "pixel_precision": 0.939795636564485,
+      "pixel_recall": 0.6659366229087195,
+      "pixel_specificity": 0.9991749172778616,
+      "pixel_counts": {
+        "tp": 248419,
+        "fp": 15914,
+        "fn": 124618,
+        "tn": 19271849
+      },
+      "tumour_slices_detected_pct": 93.16939890710383,
+      "empty_slices_with_fp_pct": 17.94871794871795,
+      "n_slices": 1200,
+      "n_tumour_slices": 732,
+      "n_empty_slices": 468
+    }
+  },
+  "runtime_s": 107.3
+}
