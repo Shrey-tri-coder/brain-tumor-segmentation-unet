@@ -62,7 +62,12 @@ A single-patient run (BraTS2021_00495, slices split randomly) reached **test Dic
 pip install -r requirements.txt
 # DATA_DIR must contain BraTS2021_xxxxx/ folders, each with *_flair.nii.gz and *_seg.nii.gz
 DATA_DIR=/path/to/BraTS2021 OUTPUT_DIR=outputs LOSS=bce_dice LR=1e-4 python train_unet.py
+
+# evaluate the released weights (or your checkpoint with --model) on the held-out patients
+DATA_DIR=/path/to/BraTS2021 python evaluate.py
 ```
+
+`weights/unet_best_epoch14.weights.h5` (28 MB) holds the trained epoch-14 weights evaluated above; `evaluate.py` loads them into `build_unet()` and reproduces `results/test_metrics.json` and the per-patient figure.
 
 Other settings (`EPOCHS`, `BATCH_SIZE`, `PATIENCE`, `EMPTY_KEEP_FRAC`) are read from environment variables. Training resumes from the last checkpoint if interrupted.
 
@@ -72,6 +77,8 @@ Other settings (`EPOCHS`, `BATCH_SIZE`, `PATIENCE`, `EMPTY_KEEP_FRAC`) are read 
 
 ```
 train_unet.py                 data pipeline, U-Net, training, test evaluation
+evaluate.py                   held-out val/test metrics, threshold tuned on val, per-patient figure
+weights/                      trained U-Net weights (best epoch 14)
 results/test_metrics.json     final validation and test metrics
 results/training_log.csv      100-patient training log (per epoch)
 results/experiments/          collapsed Dice-loss runs, 1-epoch baseline, single-patient control
